@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desk Buddy — Interactive Circuit Diagram</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f4f3ef;
+    --text-primary: #1a1a1a;
+    --text-secondary: #5f5e5a;
+    --border: #d3d1c7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16161a;
+      --surface: #24242a;
+      --text-primary: #f0f0ec;
+      --text-secondary: #b4b2a9;
+      --border: #3a3a40;
+    }
+  }
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    max-width: 760px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+  h1 { font-size: 20px; font-weight: 600; margin-bottom: 0.25rem; }
+  p.subtitle { color: var(--text-secondary); font-size: 14px; margin-top: 0; margin-bottom: 1.5rem; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1rem; }
+  button {
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+  button:hover { background: var(--surface); }
+  button.active { background: var(--surface); border-color: var(--text-secondary); }
+  svg { width: 100%; height: auto; display: block; }
+  .box { fill: var(--surface); stroke: var(--border); }
+  .label-main { font-size: 14px; font-weight: 600; fill: var(--text-primary); }
+  .label-sub { font-size: 12px; fill: var(--text-secondary); }
+  .pin-label { font-size: 12px; fill: var(--text-secondary); }
+  .node { cursor: pointer; }
+  .node:hover { opacity: 0.85; }
+  #info {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--surface);
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    min-height: 20px;
+    border: 1px solid var(--border);
+  }
+  footer { margin-top: 2rem; font-size: 12px; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+
+<h1>Desk Buddy — Wiring Diagram</h1>
+<p class="subtitle">ESP32 DevKitV1 + MPU6050 (motion) + SSD1306 OLED (display), sharing power, ground, and I2C.</p>
+
+<div class="controls">
+  <button onclick="filterWires('all')" id="btn-all">All wires</button>
+  <button onclick="filterWires('power')" id="btn-power">Power</button>
+  <button onclick="filterWires('ground')" id="btn-ground">Ground</button>
+  <button onclick="filterWires('i2c')" id="btn-i2c">I2C data</button>
+</div>
+
+<svg viewBox="0 0 680 400" role="img" aria-labelledby="svgTitle svgDesc">
+<title id="svgTitle">Desk buddy wiring diagram</title>
+<desc id="svgDesc">ESP32 DevKitV1 connected to an MPU6050 motion sensor and an SSD1306 OLED display, sharing power, ground, and I2C data lines.</desc>
+
+<g class="node" onclick="showInfo('esp32')">
+  <rect class="box" x="40" y="90" width="170" height="170" rx="10" stroke-width="1"/>
+  <text class="label-main" x="125" y="112" text-anchor="middle">ESP32 DevKitV1</text>
+</g>
+<circle cx="200" cy="140" r="3" fill="#D85A30"/>
+<text class="pin-label" x="60" y="144">3V3</text>
+<circle cx="200" cy="165" r="3" fill="#5F5E5A"/>
+<text class="pin-label" x="60" y="169">GND</text>
+<circle cx="200" cy="190" r="3" fill="#1D9E75"/>
+<text class="pin-label" x="60" y="194">GPIO21 (SDA)</text>
+<circle cx="200" cy="215" r="3" fill="#BA7517"/>
+<text class="pin-label" x="60" y="219">GPIO22 (SCL)</text>
+
+<g class="node" onclick="showInfo('mpu')">
+  <rect class="box" x="330" y="30" width="170" height="140" rx="10" stroke-width="1"/>
+  <text class="label-main" x="415" y="52" text-anchor="middle">MPU6050</text>
+  <text class="label-sub" x="415" y="68" text-anchor="middle">motion sensor</text>
+</g>
+<circle cx="330" cy="90" r="3" fill="#D85A30"/><text class="pin-label" x="345" y="94">VCC</text>
+<circle cx="330" cy="112" r="3" fill="#5F5E5A"/><text class="pin-label" x="345" y="116">GND</text>
+<circle cx="330" cy="134" r="3" fill="#1D9E75"/><text class="pin-label" x="345" y="138">SDA</text>
+<circle cx="330" cy="156" r="3" fill="#BA7517"/><text class="pin-label" x="345" y="160">SCL</text>
+
+<g class="node" onclick="showInfo('oled')">
+  <rect class="box" x="330" y="230" width="170" height="140" rx="10" stroke-width="1"/>
+  <text class="label-main" x="415" y="252" text-anchor="middle">SSD1306 OLED</text>
+  <text class="label-sub" x="415" y="268" text-anchor="middle">128x64 display</text>
+</g>
+<circle cx="330" cy="290" r="3" fill="#D85A30"/><text class="pin-label" x="345" y="294">VDD</text>
+<circle cx="330" cy="312" r="3" fill="#5F5E5A"/><text class="pin-label" x="345" y="316">GND</text>
+<circle cx="330" cy="334" r="3" fill="#1D9E75"/><text class="pin-label" x="345" y="338">SDA</text>
+<circle cx="330" cy="356" r="3" fill="#BA7517"/><text class="pin-label" x="345" y="360">SCL</text>
+
+<g id="w-power">
+<path d="M200 140 L250 140 L250 90 L330 90" fill="none" stroke="#D85A30" stroke-width="2" class="node" onclick="showInfo('power')"/>
+<path d="M200 140 L250 140 L250 290 L330 290" fill="none" stroke="#D85A30" stroke-width="2" class="node" onclick="showInfo('power')"/>
+</g>
+<g id="w-ground">
+<path d="M200 165 L262 165 L262 112 L330 112" fill="none" stroke="#5F5E5A" stroke-width="2" class="node" onclick="showInfo('ground')"/>
+<path d="M200 165 L262 165 L262 312 L330 312" fill="none" stroke="#5F5E5A" stroke-width="2" class="node" onclick="showInfo('ground')"/>
+</g>
+<g id="w-i2c">
+<path d="M200 190 L274 190 L274 134 L330 134" fill="none" stroke="#1D9E75" stroke-width="2" class="node" onclick="showInfo('sda')"/>
+<path d="M200 190 L274 190 L274 334 L330 334" fill="none" stroke="#1D9E75" stroke-width="2" class="node" onclick="showInfo('sda')"/>
+<path d="M200 215 L286 215 L286 156 L330 156" fill="none" stroke="#BA7517" stroke-width="2" class="node" onclick="showInfo('scl')"/>
+<path d="M200 215 L286 215 L286 356 L330 356" fill="none" stroke="#BA7517" stroke-width="2" class="node" onclick="showInfo('scl')"/>
+</g>
+</svg>
+
+<div id="info">Click a component or a wire to see what it does.</div>
+
+<footer>Desk Buddy project — ESP32 DevKitV1, MPU6050, SSD1306 OLED. No touch sensor; all interaction is motion-driven.</footer>
+
+<script>
+  const info = {
+    esp32: "ESP32 DevKitV1 — the brain. Runs the motion logic, drives the display, and connects to WiFi for weather.",
+    mpu: "MPU6050 (identifies as an MPU6500 clone on this board) — reads acceleration and tilt, used for shake detection and gaze tracking.",
+    oled: "SSD1306 OLED, 128x64 — shows the face, mood, weather icon, and clock.",
+    power: "3V3 from the ESP32 powers both the MPU6050 and the OLED. Both run on 3.3V, never 5V.",
+    ground: "Common ground — all three components share one ground reference.",
+    sda: "I2C data line (GPIO21). Carries data to and from both the MPU6050 and the OLED, which sit on the same bus at different addresses (0x68 and 0x3C).",
+    scl: "I2C clock line (GPIO22). Synchronizes data transfer for both devices on the shared bus."
+  };
+
+  function showInfo(key) {
+    document.getElementById('info').textContent = info[key] || '';
+  }
+
+  function filterWires(mode) {
+    const groups = { power: 'w-power', ground: 'w-ground', i2c: 'w-i2c' };
+    ['all', 'power', 'ground', 'i2c'].forEach(m => {
+      const btn = document.getElementById('btn-' + m);
+      if (btn) btn.classList.toggle('active', m === mode);
+    });
+    Object.keys(groups).forEach(g => {
+      const el = document.getElementById(groups[g]);
+      if (!el) return;
+      el.style.opacity = (mode === 'all' || mode === g) ? '1' : '0.15';
+    });
+  }
+
+  filterWires('all');
+</script>
+
+</body>
+</html>
