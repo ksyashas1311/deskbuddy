@@ -35,5 +35,5 @@ A desk-bot which reacts through eyes with the help of ESP32 DEVKITV1, MPU-6050 s
   ## API Key:
 For weather API - [Open Weather](https://openweathermap.org) API key. Do check it out.
 
- <mark> I have attached all the files. I hope you liked the project. Check out my [LinkedIn]() for the video of the prototype. If you found this project interesting and would love to support my project by designing a 3D printed model for it. I am happy to invest my time for you.</mark>
+ <mark> I have attached all the files. I hope you liked the project. Check out my [LinkedIn](https://www.linkedin.com/posts/ksyash13_deskbuddy-a-desk-bot-which-reacts-through-ugcPost-7494814968723193858-ms_d/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAENo6KUBIdY0KNlC3oR-7-tkX_E4pxdANic) for the video of the prototype. If you found this project interesting and would love to support my project by designing a 3D printed model for it. I am happy to invest my time for you.</mark>
 
