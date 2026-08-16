@@ -1,14 +1,14 @@
 # deskbuddy
 A desk-bot which reacts through eyes with the help of ESP32 DEVKITV1, MPU-6050 sensor and an OLED display. 
 
-  ##No touch sensor. Every interaction comes from motion:
+  ## No touch sensor. Every interaction comes from motion:
 
     - TILT the device  -> eyes naturally look in that direction (gaze tracking)
     - SHAKE it          -> dizzy (spinning pupils) for a moment, then angry
     - Left alone         -> ambient mood follows current weather
     - Physics-based eyes -> spring-smoothed size/position, natural random blinking
 
-  ##Libraries needed (Install via Library Manager):
+  ## Libraries needed (Install via Library Manager):
    ```
     - Adafruit GFX Library
     - Adafruit SSD1306
@@ -19,20 +19,20 @@ A desk-bot which reacts through eyes with the help of ESP32 DEVKITV1, MPU-6050 s
    Adafruit_MPU6050 library rejects. Register map is compatible enough for
    what we need here: accelerometer output.) </mark>
 
-  ##Wiring:
+  ## Wiring:
     ```
     MPU    VCC -> 3V3   GND -> GND   SCL -> GPIO22   SDA -> GPIO21   (AD0 unconnected)
     OLED   VDD -> 3V3   GND -> GND   SCL -> GPIO22   SDA -> GPIO21
     ```
    *Refer for the circuit diagram for easier understanding of wiring*
 
-   ##I2C Scanner:
+   ## I2C Scanner:
       Identifies if MPU 6050 and any other Inter-Integrated circuit is working or not. Use the .ino file of i2c scanner to avoid any other confusions.
 
-  ##MPU WHOAMI CHECK:
+  ## MPU WHOAMI CHECK:
       Many of us don't check the register of whoami, normally `0x68` are well supported MPU 6050 boards. If it turns out to be any other version like `0x70`, please change the version accordingly in the code.
 
-  ##API Key:
+  ## API Key:
     For the weather API - I have used [Open weather](https://openweathermap.org/0) API key. Do check it out.
 
 
